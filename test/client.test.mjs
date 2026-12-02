@@ -99,7 +99,7 @@ test('client half registers the reasoning body, overlay, 中→英 button and se
   ])
 
   const reasoning = registrations[0].options
-  assert.equal(reasoning.priority, 0, 'the reasoning body replaces the priority-100 entry')
+  assert.equal(reasoning.priority, -10, 'the reasoning body shadows the priority-100 entry and the priority-0 cot-translation entry')
   assert.equal(registrations[1].options.id, 'dsh-translate-selection')
   assert.equal(registrations[2].options.id, 'dsh-translate-toenglish')
   assert.equal(registrations[3].options.id, 'dsh-translate')
