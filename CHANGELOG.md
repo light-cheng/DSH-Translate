@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6 — 2026-12-02
+
+- Fix plugin sync failing on the Settings → Plugins page when the built-in
+  `@deepseek-ai/dsh-experimental-client-ui-cot-translation` plugin is enabled: both plugins
+  registered `conversation.chat.reasoning.body` at priority 0, and DSH rejects two registrations
+  at the same priority on a single slot. DSH-Translate now registers at priority -10, so its
+  bilingual reasoning body shadows both the official body (100) and cot-translation (0).
+
 ## 0.1.5 — 2026-11-22
 
 - Enforce the local-only privacy invariant (`lib/model.js`, `lib/routes.js`): selecting

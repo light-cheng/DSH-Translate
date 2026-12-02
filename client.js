@@ -3316,7 +3316,10 @@ mark.dsh-tr-hit{background:transparent;color:var(--dsw-alias-brand-primary);font
 
       // The official reasoning body has priority 100; a smaller priority
       // replaces it, and the body keeps access to the untranslated text.
-      registerSlot(slots, 'conversation.chat.reasoning.body', { name: 'conversation.chat.reasoning.body', priority: 0 }, ReasoningBody)
+      // Priority 0 is taken by the built-in experimental cot-translation
+      // plugin, and a single slot rejects two registrations at the same
+      // priority, so use -10 (lowest renders, shadowing both).
+      registerSlot(slots, 'conversation.chat.reasoning.body', { name: 'conversation.chat.reasoning.body', priority: -10 }, ReasoningBody)
       // The selection pill lives in the frame-wide floating layer, so it can
       // sit right next to the text instead of in a bar under the composer.
       registerSlot(slots, 'shell.overlay', { name: 'shell.overlay', id: 'dsh-translate-selection', order: 100 }, LearningOverlay)
