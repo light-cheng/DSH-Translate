@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7 — 2026-12-28
+
+- Allow DSH `0.3.x` in `engines.dsh` (#7).
+- Remove the `<0.4.0-0` upper bound from `engines.dsh` (`>=0.2.1-rc.5`, #8) so DSH `0.4.0-rc.1`
+  and later releases can install and update cleanly, verified in an isolated DSH `0.4.0-rc.1`
+  environment.
+
 ## 0.1.6 — 2026-12-02
 
 - Fix plugin sync failing on the Settings → Plugins page when the built-in
